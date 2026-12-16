@@ -1,7 +1,7 @@
 "use strict";
-const canvas=document.getElementById("scene"), map=document.getElementById("map"), ctx=map.getContext("2d");
+let canvas=document.getElementById("scene");const map=document.getElementById("map"), ctx=map.getContext("2d");
 const gl=canvas.getContext("webgl",{antialias:true,alpha:false,preserveDrawingBuffer:false})||canvas.getContext("experimental-webgl");
-const soft=gl?null:canvas.getContext("2d",{alpha:false});
+let soft=gl?null:canvas.getContext("2d",{alpha:false});if(!gl&&!soft){const replacement=canvas.cloneNode(true);canvas.replaceWith(replacement);canvas=replacement;soft=canvas.getContext("2d",{alpha:false})}
 if(!gl&&!soft){document.getElementById("unsupported").hidden=false;}else{
 const vsrc=`attribute vec3 aPos;attribute vec3 aColor;uniform mat4 uVP;uniform vec3 uEye;varying vec3 vColor;varying float vDist;void main(){gl_Position=uVP*vec4(aPos,1.0);vColor=aColor;vDist=distance(aPos,uEye);}`;
 const fsrc=`precision mediump float;varying vec3 vColor;varying float vDist;uniform vec3 uTint;uniform vec3 uFog;void main(){vec3 c=vColor*uTint;float f=clamp((vDist-15.0)/28.0,0.0,0.75);gl_FragColor=vec4(mix(c,uFog,f),1.0);}`;
